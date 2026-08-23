@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Abishek Karn - QA Trainee, BIM Student and Beginner Programmer portfolio." />
+  <title>Abishek Karn | QA Learner Portfolio</title>
+  <style>
+    :root{
+      --bg:#f7f9fc; --card:#ffffff; --text:#172033; --muted:#667085;
+      --primary:#5b5ce2; --primary-dark:#4748c7; --line:#e7eaf1;
+      --shadow:0 15px 45px rgba(31,41,55,.08);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1100px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,249,252,.9);backdrop-filter:blur(12px);border-bottom:1px solid rgba(231,234,241,.8)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-size:1.35rem;font-weight:800}.logo span{color:var(--primary)}
+    .navlinks{display:flex;gap:26px;list-style:none;color:#4b5565;font-weight:600;font-size:.94rem}
+    .navlinks a:hover{color:var(--primary)}
+    .menu{display:none;border:0;background:none;font-size:1.5rem;cursor:pointer}
+    .hero{padding:100px 0 80px;display:grid;grid-template-columns:1.3fr .7fr;gap:50px;align-items:center}
+    .tag{display:inline-flex;padding:7px 13px;border-radius:30px;background:#ececff;color:var(--primary-dark);font-weight:700;font-size:.82rem;margin-bottom:18px}
+    h1{font-size:clamp(2.6rem,6vw,5rem);line-height:1.05;letter-spacing:-.05em;margin-bottom:20px}
+    h1 span{color:var(--primary)}
+    .hero p{max-width:650px;color:var(--muted);font-size:1.08rem}
+    .buttons{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+    .btn{display:inline-block;padding:12px 19px;border-radius:10px;font-weight:750;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:var(--primary);color:white;border-color:var(--primary)}
+    .btn.primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+    .btn.secondary{background:white}.btn.secondary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+    .profile-card{background:var(--card);padding:32px;border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);text-align:center}
+    .avatar{width:120px;height:120px;margin:0 auto 20px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6b6de9,#8b5cf6);color:#fff;font-size:2.2rem;font-weight:800}
+    .profile-card h3{font-size:1.35rem}.profile-card p{color:var(--muted);margin-top:5px}
+    section{padding:85px 0}
+    .section-head{margin-bottom:35px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:.76rem;font-weight:800;color:var(--primary)}
+    .section-head h2{font-size:2.2rem;margin-top:6px}.section-head p{color:var(--muted);max-width:650px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:45px}
+    .about p{color:var(--muted);margin-bottom:15px}
+    .facts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .fact{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+    .fact strong{display:block;font-size:1.1rem}.fact small{color:var(--muted)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .project{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;transition:.25s}
+    .project:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+    .number{font-weight:800;color:var(--primary);font-size:.82rem}
+    .project h3{margin:12px 0 8px}.project p{color:var(--muted);font-size:.94rem}
+    .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
+    .chip{font-size:.76rem;background:#f0f2f7;padding:5px 9px;border-radius:20px;color:#475467}
+    .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .skill{background:#fff;border:1px solid var(--line);padding:18px;border-radius:15px;font-weight:700}
+    .skill span{display:block;color:var(--muted);font-size:.8rem;font-weight:500;margin-top:4px}
+    .timeline{border-left:2px solid #dfe2ee;padding-left:25px}
+    .timeline-item{position:relative;margin-bottom:30px}
+    .timeline-item:before{content:"";position:absolute;width:11px;height:11px;border-radius:50%;background:var(--primary);left:-32px;top:8px}
+    .timeline-item h3{margin-bottom:3px}.timeline-item p{color:var(--muted)}
+    .contact{background:#171c2d;color:white;border-radius:28px;padding:55px}
+    .contact p{color:#b9c0d2;max-width:650px;margin:10px 0 25px}
+    .contact .btn.secondary{background:white;border-color:white}
+    footer{text-align:center;color:var(--muted);padding:35px 0}
+    @media(max-width:800px){
+      .hero,.about{grid-template-columns:1fr}.projects{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}
+      .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;padding:20px;flex-direction:column;border-bottom:1px solid var(--line)}
+      .navlinks.show{display:flex}.menu{display:block}
+    }
+    @media(max-width:480px){.hero{padding-top:70px}.skills{grid-template-columns:1fr}.contact{padding:32px 24px}section{padding:65px 0}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <a class="logo" href="#home">Abishek<span>.</span></a>
+      <button class="menu" id="menu" aria-label="Open menu">☰</button>
+      <ul class="navlinks" id="navlinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero container">
+    <div>
+      <div class="tag">QA Learner • BIM Student • Beginner Programmer</div>
+      <h1>Learning to build better software, <span>one test at a time.</span></h1>
+      <p>
+        Hi, I'm Abishek Karn. I am a BIM student at Nihareeka College and currently
+        starting my QA training journey at Skill Shikshya. I enjoy testing software,
+        learning programming, and creating simple user-friendly digital experiences.
+      </p>
+      <div style="margin-top:18px;color:#667085;font-size:.9rem;">
+        <strong style="color:#4748c7;">Currently:</strong> QA beginner • Undergoing training • Building practical knowledge
+      </div>
+      <div class="buttons">
+        <a class="btn primary" href="#projects">View My Projects</a>
+        <a class="btn secondary" href="#contact">Let's Connect</a>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="avatar">AK</div>
+      <h3>Abishek Karn</h3>
+      <p>QA Learner</p>
+      <p>BIM Student • Python Beginner</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">About me</div>
+        <h2>A beginner learning, building & improving.</h2>
+      </div>
+      <div class="about">
+        <div>
+          <p>I am currently developing my beginner-level skills in Software Quality Assurance, manual testing, programming, and web design.</p>
+          <p>I like understanding how applications work, learning how testers find issues, and thinking from the user's point of view. My current goal is to learn QA fundamentals well and gain practical experience through training and projects.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><strong>QA</strong><small>Testing fundamentals</small></div>
+          <div class="fact"><strong>Python</strong><small>Basic programming</small></div>
+          <div class="fact"><strong>AI Project</strong><small>English → Nepali translator</small></div>
+          <div class="fact"><strong>UI Design</strong><small>Healthcare pharma website</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">My current stage</div>
+        <h2>I'm learning, practicing & improving.</h2>
+        <p>I am at the beginning of my QA journey. I am not presenting myself as an experienced tester. This portfolio shows what I have learned, what I have built, and the skills I am currently developing.</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><strong>Learning QA</strong><small>Currently undergoing Skill Shikshya training</small></div>
+        <div class="fact"><strong>Beginner Level</strong><small>Building fundamentals step by step</small></div>
+        <div class="fact"><strong>Practice Projects</strong><small>AI translator and healthcare UI project</small></div>
+        <div class="fact"><strong>Next Goal</strong><small>Gain practical testing experience</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">My projects</div>
+        <h2>Projects I'm proud of.</h2>
+        <p>These are beginner projects I have built while learning. They show my interest in AI, programming, UI design and my growing QA knowledge.</p>
+      </div>
+      <div class="projects">
+        <article class="project">
+          <div class="number">01 / AI PROJECT</div>
+          <h3>English → Nepali AI Translator</h3>
+          <p>A practical translator project built to explore AI, language processing and programming concepts.</p>
+          <div class="chips"><span class="chip">AI</span><span class="chip">Python</span><span class="chip">Translation</span></div>
+          <div style="margin-top:18px;color:#667085;font-size:.82rem">Project showcase • Add GitHub/demo link when ready</div>
+        </article>
+        <article class="project">
+          <div class="number">02 / UI DESIGN</div>
+          <h3>Healthcare Pharma Website</h3>
+          <p>My first UI design project: a simple healthcare and pharmaceutical website focused on a clean, easy-to-use interface.</p>
+          <div class="chips"><span class="chip">UI Design</span><span class="chip">Web</span><span class="chip">UX</span></div>
+          <div style="margin-top:18px;color:#667085;font-size:.82rem">First UI project • Add live demo when ready</div>
+        </article>
+        <article class="project">
+          <div class="number">03 / QA JOURNEY</div>
+          <h3>QA Training & Practice</h3>
+          <p>My current QA training and practice includes learning test cases, bug reporting, functional testing, and basic software testing techniques.</p>
+          <div class="chips"><span class="chip">Manual QA</span><span class="chip">Test Cases</span><span class="chip">Bug Reporting</span></div>
+          <div style="margin-top:18px;color:#667085;font-size:.82rem">Training practice • More projects coming</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Skills</div>
+        <h2>What I'm learning.</h2>
+      </div>
+      <div class="skills">
+        <div class="skill">Manual Testing<span>Currently learning QA fundamentals</span></div>
+        <div class="skill">Test Cases<span>Learning to write clear test scenarios</span></div>
+        <div class="skill">Bug Reporting<span>Learning how to identify and document bugs</span></div>
+        <div class="skill">Testing Types<span>Learning black box, white box & gray box</span></div>
+        <div class="skill">Python<span>Beginner level</span></div>
+        <div class="skill">Web Design<span>Basic HTML/CSS & UI concepts</span></div>
+        <div class="skill">AI Fundamentals<span>Learning through projects</span></div>
+        <div class="skill">Problem Solving<span>Logical thinking & continuous learning</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Journey</div>
+        <h2>Education & training.</h2>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>QA Training</h3>
+          <p><strong>Skill Shikshya</strong> — Currently undergoing QA training and learning the fundamentals of software testing through practice and study.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>Bachelor of Information Management (BIM)</h3>
+          <p><strong>Nihareeka College</strong> — Currently pursuing BIM studies while developing technical and management knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact">
+        <div class="eyebrow">Contact</div>
+        <h2>Let's connect.</h2>
+        <p>I'm open to learning opportunities, internships, collaborations and beginner-friendly QA opportunities.</p>
+        <div class="buttons">
+          <a class="btn primary" href="mailto:your.email@example.com">Email Me</a>
+          <a class="btn secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn secondary" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">© <span id="year"></span> Abishek Karn • Learning. Testing. Improving.</div>
+</footer>
+
+<script>
+  const menu = document.getElementById('menu');
+  const nav = document.getElementById('navlinks');
+  menu.addEventListener('click', () => nav.classList.toggle('show'));
+  document.querySelectorAll('.navlinks a').forEach(a => a.addEventListener('click', () => nav.classList.remove('show')));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
